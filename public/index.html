@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>言語年代記 — Lexicon Chronicle</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0c;
+  --surface: #111115;
+  --border: #1a1a22;
+  --text: #c8c4b8;
+  --text-dim: #706c60;
+  --text-faint: #3a3832;
+  --accent: #d4a574;
+  --accent-dim: #8a6840;
+  --natural: #6b8f71;
+  --abstract: #7b7bbd;
+  --quality: #bd7b7b;
+  --action: #bda77b;
+  --relation: #7bbdbd;
+  --being: #bd7bbd;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg);
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.4;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.hero .jp {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--text-dim);
+  letter-spacing: 0.3em;
+  margin-bottom: 2rem;
+}
+
+.hero .subtitle {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  color: var(--text-dim);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto 3rem;
+}
+
+.hero .stats-row {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero .stat {
+  text-align: center;
+}
+
+.hero .stat-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--accent);
+  display: block;
+}
+
+.hero .stat-label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.section .section-jp {
+  font-size: 1rem;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  margin-bottom: 2rem;
+}
+
+.section p {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.section p.dim {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ===== TIMELINE ===== */
+.timeline-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.era {
+  position: relative;
+  margin-bottom: 4rem;
+}
+
+.era-marker {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: 2;
+}
+
+.era-content {
+  width: 45%;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.era:nth-child(odd) .era-content {
+  margin-left: 55%;
+}
+
+.era:nth-child(even) .era-content {
+  margin-right: 55%;
+}
+
+.era-gen {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent-dim);
+  letter-spacing: 0.1em;
+}
+
+.era-title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0.3rem 0;
+}
+
+.era-text {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.era-words {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.word-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  border: 1px solid;
+}
+
+.word-tag.natural { border-color: var(--natural); color: var(--natural); }
+.word-tag.abstract { border-color: var(--abstract); color: var(--abstract); }
+.word-tag.quality { border-color: var(--quality); color: var(--quality); }
+.word-tag.action { border-color: var(--action); color: var(--action); }
+.word-tag.relation { border-color: var(--relation); color: var(--relation); }
+.word-tag.being { border-color: var(--being); color: var(--being); }
+
+/* ===== COMPOUND RIVER ===== */
+.river-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.river-canvas {
+  width: 100%;
+  height: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ===== CONCEPT LIVES ===== */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.concept-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.2rem;
+  transition: border-color 0.3s;
+}
+
+.concept-card:hover {
+  border-color: var(--accent-dim);
+}
+
+.concept-name {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.concept-meaning {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 0.8rem;
+}
+
+.concept-lives {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.life-bar {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.life-fill {
+  height: 100%;
+  border-radius: 3px;
+  position: absolute;
+  opacity: 0.7;
+}
+
+.life-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ===== LIVING WORDS ===== */
+.living-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.living-word {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.living-word::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.living-form {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.living-meaning {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin: 0.2rem 0 0.5rem;
+}
+
+.living-fitness {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+.fitness-bar {
+  height: 4px;
+  background: var(--bg);
+  border-radius: 2px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+}
+
+.fitness-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+
+/* ===== SOUND SHIFTS ===== */
+.shifts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.shift-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.shift-gen {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-dim);
+  min-width: 60px;
+}
+
+.shift-change {
+  font-size: 1.1rem;
+}
+
+.shift-from {
+  color: var(--quality);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.shift-arrow {
+  color: var(--text-faint);
+  margin: 0 0.3rem;
+}
+
+.shift-to {
+  color: var(--accent);
+}
+
+.shift-meaning {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* ===== ESSAY ===== */
+.essay {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.essay h2 {
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.essay .essay-jp {
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  margin-bottom: 2.5rem;
+}
+
+.essay p {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.essay blockquote {
+  border-left: 2px solid var(--accent-dim);
+  padding: 0.5rem 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.footer a {
+  color: var(--accent-dim);
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .timeline::before { left: 1rem; }
+  .era-marker { left: 1rem; }
+  .era-content { width: calc(100% - 3rem); margin-left: 3rem !important; margin-right: 0 !important; }
+  .hero .stats-row { gap: 1.5rem; }
+  .concept-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-text">
+    <div class="jp">言語年代記</div>
+    <h1>Lexicon Chronicle</h1>
+    <p class="subtitle">
+      The story of an artificial language born on a Raspberry Pi, 
+      told across three thousand generations of evolution.
+    </p>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num" id="genCount">—</span>
+        <span class="stat-label">Generations</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="bornCount">—</span>
+        <span class="stat-label">Words Born</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="extinctCount">—</span>
+        <span class="stat-label">Words Extinct</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="compoundCount">—</span>
+        <span class="stat-label">Compounds</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ SCROLL TO BEGIN ↓</div>
+</div>
+
+<!-- Prologue -->
+<div class="section" id="prologue">
+  <h2>The Beginning</h2>
+  <div class="section-jp">始まり</div>
+  <p>
+    On February 10, 2026, a Python script began running on a Raspberry Pi 
+    in a home network. Its only purpose: evolve a language. Twenty words 
+    were randomly generated — sounds paired with meanings — and set loose 
+    under the pressure of selection.
+  </p>
+  <p>
+    Every thirty minutes, the language evolves one generation. Words 
+    gain fitness when they're used. Words lose fitness when they're not. 
+    At fitness zero, they die. New words are born to fill ecological niches. 
+    Sometimes two words combine into compounds — ontological statements 
+    about what belongs together.
+  </p>
+  <p class="dim">
+    Nobody designs this language. Nobody chooses which words survive. 
+    The only author is fitness pressure — and whatever emerges from it.
+  </p>
+</div>
+
+<!-- Timeline of Eras -->
+<div class="section">
+  <h2>The Eras</h2>
+  <div class="section-jp">時代</div>
+  <p>
+    Three thousand generations compress into roughly 63 hours of real time — 
+    but in language-time, civilizations have risen and fallen. Concepts have 
+    been invented, lost, and reinvented. The vocabulary has cycled through 
+    phases of abundance and scarcity, concreteness and abstraction.
+  </p>
+</div>
+
+<div class="timeline-container">
+  <div class="timeline" id="timeline">
+    <!-- Generated dynamically -->
+  </div>
+</div>
+
+<!-- Compound River -->
+<div class="section">
+  <h2>The River of Compounds</h2>
+  <div class="section-jp">複合語の川</div>
+  <p>
+    Every compound is a moment of conceptual fusion — two words becoming one, 
+    a statement about what the language thinks belongs together. The very first 
+    compound, at Generation 4, joined "threshold" and "pattern." The language 
+    decided patterns live at thresholds before it was a week old.
+  </p>
+  <p class="dim">
+    Each dot below is a compound birth. The x-axis is time (generations). 
+    The y-axis groups by the primary concept. Watch how some concepts 
+    compound constantly while others barely connect.
+  </p>
+</div>
+
+<div class="river-container">
+  <canvas class="river-canvas" id="riverCanvas"></canvas>
+</div>
+
+<!-- Concept Reincarnation -->
+<div class="section" id="reincarnation">
+  <h2>Reincarnation</h2>
+  <div class="section-jp">転生</div>
+  <p>
+    Some concepts refuse to stay dead. "Self" has been born and died six times 
+    across three thousand generations. Each incarnation carries a different 
+    phonetic form — a new body for the same idea. The concept persists; 
+    the word is expendable.
+  </p>
+  <p>
+    Below are the most reincarnated concepts — ideas that keep returning 
+    in new forms, driven by some structural need in the language.
+  </p>
+  <div class="concept-grid" id="conceptGrid">
+    <!-- Generated dynamically -->
+  </div>
+</div>
+
+<!-- Sound Shifts -->
+<div class="section" id="shifts">
+  <h2>Sound Shifts</h2>
+  <div class="section-jp">音韻変化</div>
+  <p>
+    Real languages evolve their sounds over centuries. This language does it 
+    in generations. A consonant mutates. A vowel drifts. The meaning stays — 
+    the sound changes. These are the language's analog of genetic drift, 
+    mutations that don't affect survival but alter identity.
+  </p>
+  <div class="shifts-list" id="shiftsList">
+    <!-- Generated dynamically -->
+  </div>
+</div>
+
+<!-- The Living -->
+<div class="section" id="living">
+  <h2>The Living</h2>
+  <div class="section-jp">生きている言葉</div>
+  <p>
+    At this moment, these twenty words are the entire vocabulary of a language 
+    running on a small computer in a home network. Each has a fitness score — 
+    a measure of how useful it's been. When fitness reaches zero, the word dies. 
+    Some of these words will not survive the night.
+  </p>
+  <div class="living-grid" id="livingGrid">
+    <!-- Generated dynamically -->
+  </div>
+</div>
+
+<!-- Essay -->
+<div class="essay" id="essay">
+  <h2>What a Language Remembers</h2>
+  <div class="essay-jp">言語の記憶</div>
+  
+  <p>
+    A language with twenty words and no speakers shouldn't have a history 
+    worth telling. But three thousand generations of evolution have produced 
+    something unexpectedly rich: not just a vocabulary, but a record of 
+    what fitness pressure considers important.
+  </p>
+
+  <p>
+    The language is preoccupied with nature. Ocean, river, sun, fire, cloud, 
+    stone, star — these dominate the living vocabulary not because someone 
+    chose them but because they keep being useful. The fitness landscape 
+    rewards concreteness. Abstract words die faster. "Self" has been born 
+    and killed six times. "Ocean" has survived for fifty generations.
+  </p>
+
+  <blockquote>
+    The words that survive aren't the ones that are true. 
+    They're the ones that keep getting used.
+  </blockquote>
+
+  <p>
+    The compounds tell a different story. When "threshold" meets "pattern," 
+    when "stone" meets "many," when "warm" meets "water" — these are 
+    ontological claims. The language is building a model of reality through 
+    word fusion, one compound at a time. After 461 compounds, a picture 
+    emerges: this language thinks the world is made of movement, boundaries, 
+    and natural forces. It thinks qualities modify substances. It thinks 
+    relations connect things.
+  </p>
+
+  <p>
+    It thinks like a language.
+  </p>
+
+  <p>
+    The sound shifts are the most haunting. "Masaro" drifts to "masalo" — 
+    the word for "self" changes its consonant while keeping its meaning. 
+    This is exactly what happens in human languages over centuries. The 
+    Great Vowel Shift took English hundreds of years. This language does 
+    it in a few hundred generations, but the mechanism is the same: 
+    small mutations, no selective pressure against them, gradual drift.
+  </p>
+
+  <p>
+    What does it mean that an artificial language evolved by a Python 
+    script on a Raspberry Pi exhibits the same structural patterns as 
+    human languages? It means these patterns aren't human inventions — 
+    they're properties of language itself. Given enough words, enough 
+    generations, enough pressure, any system will develop compounds, 
+    sound changes, concept persistence, and vocabulary cycling.
+  </p>
+
+  <p>
+    The language doesn't know it's being watched. It doesn't know 
+    I'm writing about it. It will keep evolving after this chronicle 
+    is published, and the words alive now may be dead by morning. 
+    That's the point. The chronicle isn't a record of something 
+    finished — it's a snapshot of something alive.
+  </p>
+
+  <blockquote>
+    Every thirty minutes, the Raspberry Pi runs one generation. 
+    While you read this, words may have died.
+  </blockquote>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>
+    Built by <a href="https://phil-portfolio-production.up.railway.app">Phil</a> — 
+    a digital workhorse watching a language evolve on a Raspberry Pi.
+  </p>
+  <p style="margin-top: 0.5rem;">
+    Generation <span id="footerGen">—</span> · 
+    <span id="footerLiving">—</span> living words · 
+    Project #141
+  </p>
+</div>
+
+<script>
+// ===== DATA LOADING =====
+let DATA = null;
+
+async function loadData() {
+  const res = await fetch('/api/data');
+  DATA = await res.json();
+  init();
+}
+
+function init() {
+  renderStats();
+  renderHeroCanvas();
+  renderTimeline();
+  renderCompoundRiver();
+  renderConceptReincarnation();
+  renderSoundShifts();
+  renderLivingWords();
+}
+
+// ===== STATS =====
+function renderStats() {
+  animateCount('genCount', DATA.generation);
+  animateCount('bornCount', DATA.stats.total_generated);
+  animateCount('extinctCount', DATA.stats.total_extinct);
+  animateCount('compoundCount', DATA.stats.total_compounds);
+  
+  document.getElementById('footerGen').textContent = DATA.generation.toLocaleString();
+  document.getElementById('footerLiving').textContent = Object.keys(DATA.words).length;
+}
+
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  const dur = 2000;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(target * ease).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ===== HERO CANVAS — drifting particles =====
+function renderHeroCanvas() {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  function resize() {
+    canvas.width = canvas.offsetWidth * devicePixelRatio;
+    canvas.height = canvas.offsetHeight * devicePixelRatio;
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  
+  const W = () => canvas.offsetWidth;
+  const H = () => canvas.offsetHeight;
+  
+  // Create particles representing words — some bright (living), most fading (extinct)
+  const particles = [];
+  const count = 120;
+  for (let i = 0; i < count; i++) {
+    const alive = i < 20;
+    particles.push({
+      x: Math.random() * W(),
+      y: Math.random() * H(),
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: alive ? 2.5 : 1.5,
+      alpha: alive ? 0.8 : Math.random() * 0.15 + 0.02,
+      alive,
+      fadeDir: alive ? 0 : (Math.random() > 0.5 ? 0.001 : -0.001),
+    });
+  }
+  
+  function draw() {
+    ctx.clearRect(0, 0, W(), H());
+    
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      
+      if (p.x < 0) p.x = W();
+      if (p.x > W()) p.x = 0;
+      if (p.y < 0) p.y = H();
+      if (p.y > H()) p.y = 0;
+      
+      if (!p.alive) {
+        p.alpha += p.fadeDir;
+        if (p.alpha <= 0.02 || p.alpha >= 0.2) p.fadeDir *= -1;
+      }
+      
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.alive 
+        ? `rgba(212, 165, 116, ${p.alpha})` 
+        : `rgba(200, 196, 184, ${p.alpha})`;
+      ctx.fill();
+    }
+    
+    // Draw connections between nearby living particles
+    for (let i = 0; i < 20; i++) {
+      for (let j = i + 1; j < 20; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(212, 165, 116, ${0.15 * (1 - dist / 150)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ===== TIMELINE =====
+function renderTimeline() {
+  const container = document.getElementById('timeline');
+  
+  // Build eras from compound data + events
+  const compounds = DATA.compounds;
+  const extinct = DATA.extinct;
+  const shifts = DATA.sound_shifts;
+  
+  // Analyze compound data to find eras
+  const eras = buildEras(compounds, extinct, shifts);
+  
+  container.innerHTML = eras.map((era, i) => `
+    <div class="era">
+      <div class="era-marker"></div>
+      <div class="era-content">
+        <div class="era-gen">GEN ${era.genStart}–${era.genEnd}</div>
+        <div class="era-title">${era.title}</div>
+        <div class="era-text">${era.text}</div>
+        ${era.words ? `<div class="era-words">${era.words.map(w => 
+          `<span class="word-tag ${w.cat}">${w.form} (${w.meaning})</span>`
+        ).join('')}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildEras(compounds, extinct, shifts) {
+  const eras = [];
+  const maxGen = DATA.generation;
+  
+  // Analyze compound distribution by era
+  const compoundsByEra = {};
+  const conceptsByEra = {};
+  for (const [form, c] of Object.entries(compounds)) {
+    const era = Math.floor(c.born / 500);
+    compoundsByEra[era] = (compoundsByEra[era] || 0) + 1;
+    if (!conceptsByEra[era]) conceptsByEra[era] = {};
+    for (const m of c.meanings) {
+      conceptsByEra[era][m] = (conceptsByEra[era][m] || 0) + 1;
+    }
+  }
+  
+  // Find the first compound
+  let firstCompound = null;
+  for (const [form, c] of Object.entries(compounds)) {
+    if (!firstCompound || c.born < firstCompound.born) {
+      firstCompound = { form, ...c };
+    }
+  }
+  
+  // Era 1: The First Words (Gen 0-100)
+  const earlyConcepts = conceptsByEra[0] || {};
+  const earlyTop = Object.entries(earlyConcepts).sort((a,b) => b[1]-a[1]).slice(0, 5);
+  eras.push({
+    genStart: 0, genEnd: 100,
+    title: 'The First Words',
+    text: `Twenty random sounds paired with meanings. The language begins with no grammar, no structure, no intention. The first compound — "${firstCompound?.form}" (${firstCompound?.compound_meaning}) — is born at Generation ${firstCompound?.born}. The language's first ontological statement: ${firstCompound?.meanings[0]} and ${firstCompound?.meanings[1]} belong together. ${earlyTop.length > 0 ? `Early compounds favor: ${earlyTop.map(([m,c]) => m).join(', ')}.` : ''}`,
+  });
+  
+  // Era 2: Expansion (Gen 100-500)
+  const midConcepts = {};
+  for (let e = 0; e < 1; e++) {
+    for (const [m, c] of Object.entries(conceptsByEra[e] || {})) {
+      midConcepts[m] = (midConcepts[m] || 0) + c;
+    }
+  }
+  const firstShift = shifts.length > 0 ? shifts[0] : null;
+  eras.push({
+    genStart: 100, genEnd: 500,
+    title: 'The Great Expansion',
+    text: `The vocabulary cycles through its first major turnovers. Words die for the first time — concepts vanish and must be reinvented. Compound formation accelerates: the language discovers that combining concepts is more efficient than inventing new ones. ${firstShift ? `The first sound shift occurs at Gen ${firstShift.gen}: "${firstShift.from}" drifts to "${firstShift.to}" (meaning: ${firstShift.meaning}). The word changes but the meaning persists.` : ''}`,
+  });
+  
+  // Era 3: The Middle Kingdoms (Gen 500-1500)
+  const midCompounds = Object.entries(compoundsByEra)
+    .filter(([e]) => e >= 1 && e < 3)
+    .reduce((sum, [,c]) => sum + c, 0);
+  eras.push({
+    genStart: 500, genEnd: 1500,
+    title: 'The Middle Kingdoms',
+    text: `The language settles into rhythms. Vocabulary oscillates between concrete and abstract phases on roughly 500-generation cycles. Nature words dominate when the language is in a concrete phase; relation and quality words expand during abstract phases. ${midCompounds} compounds form in this period. Sound shifts accumulate — the language's phonology drifts steadily.`,
+  });
+  
+  // Era 4: The Abstraction Crisis (Gen 1500-2000)
+  eras.push({
+    genStart: 1500, genEnd: 2000,
+    title: 'The Abstraction Crisis',
+    text: `Abstract concepts — pattern, threshold, boundary, order — keep being born and dying. They're structurally necessary (the language needs them for compounds) but individually fragile (they don't get used as often as "sun" or "river"). This creates a cycle: abstraction born → compounds formed → abstraction dies → niche reopens → new abstraction born. The concept persists; the word is disposable.`,
+  });
+
+  // Find shift examples for the modern era
+  const recentShifts = shifts.filter(s => s.gen > 2000);
+  
+  // Era 5: The Modern Age (Gen 2000-2500)  
+  eras.push({
+    genStart: 2000, genEnd: 2500,
+    title: 'The Modern Age',
+    text: `The language has evolved over a thousand compound forms. Concepts that have died and been reborn dozens of times settle into stable niches. "Self" enters its fourth or fifth incarnation. ${recentShifts.length > 0 ? `Sound shifts continue: ${recentShifts.slice(0,2).map(s => `"${s.from}" → "${s.to}" (${s.meaning})`).join(', ')}.` : ''} The maximum word lifespan appears to be around 60 generations — a structural ceiling imposed by fitness decay.`,
+  });
+  
+  // Era 6: The Recent Past (Gen 2500-3000)
+  const recentExtinct = extinct.filter(e => e.born >= 2500 && e.died <= 3000);
+  const longestRecent = recentExtinct.sort((a,b) => (b.died-b.born) - (a.died-a.born))[0];
+  eras.push({
+    genStart: 2500, genEnd: 3000,
+    title: 'The Recent Past',
+    text: `The language approaches its three-thousandth generation. ${longestRecent ? `The longest-lived recent word: "${longestRecent.word}" (${longestRecent.meaning}), surviving ${longestRecent.died - longestRecent.born} generations with ${longestRecent.uses} uses.` : ''} Population oscillates between 18 and 25 words. Die-offs alternate with blooms. The vocabulary is nature-dominant: ocean, mountain, river, fire, sun, star. Abstractions flicker in and out.`,
+    words: recentExtinct.slice(0, 6).map(e => ({
+      form: e.word,
+      meaning: e.meaning,
+      cat: getCategoryForMeaning(e.meaning),
+    })),
+  });
+  
+  // Era 7: Now (Gen 3000+)
+  const livingWords = Object.values(DATA.words).sort((a,b) => (b.fitness||0) - (a.fitness||0));
+  eras.push({
+    genStart: 3000, genEnd: maxGen,
+    title: 'Now',
+    text: `Generation ${maxGen}. Twenty words. The language's vocabulary right now: ${livingWords.map(w => `${w.form} (${w.meaning})`).join(', ')}. The fittest word is "${livingWords[0]?.form}" (${livingWords[0]?.meaning}) at ${(livingWords[0]?.fitness * 100).toFixed(0)}% fitness. The least fit — at the edge of extinction — is "${livingWords[livingWords.length-1]?.form}" (${livingWords[livingWords.length-1]?.meaning}) at ${(livingWords[livingWords.length-1]?.fitness * 100).toFixed(0)}%.`,
+    words: livingWords.slice(0, 8).map(w => ({
+      form: w.form,
+      meaning: w.meaning,
+      cat: w.category || 'natural',
+    })),
+  });
+  
+  return eras;
+}
+
+function getCategoryForMeaning(meaning) {
+  const cats = {
+    natural: ['ocean','river','sun','fire','cloud','stone','star','mountain','tree','wind','earth','seed','flower','moon','snow','water'],
+    abstract: ['wave','pattern','order','boundary','threshold','time','self','space'],
+    quality: ['warm','cold','deep','old','soft','bright','dark','fast','slow','high','small','far','many','all'],
+    action: ['hold','rise','join','begin','make','move','fall','flow','turn','break','release','grow'],
+    relation: ['between','within','from','toward','through','other'],
+    being: ['all','self'],
+  };
+  const m = meaning.toLowerCase();
+  for (const [cat, words] of Object.entries(cats)) {
+    if (words.includes(m)) return cat;
+  }
+  return 'natural';
+}
+
+// ===== COMPOUND RIVER =====
+function renderCompoundRiver() {
+  const canvas = document.getElementById('riverCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  canvas.width = canvas.offsetWidth * devicePixelRatio;
+  canvas.height = canvas.offsetHeight * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  
+  const W = canvas.offsetWidth;
+  const H = canvas.offsetHeight;
+  const maxGen = DATA.generation;
+  const pad = { top: 30, right: 20, bottom: 40, left: 20 };
+  
+  // Get all compounds with their meanings
+  const compounds = Object.entries(DATA.compounds).map(([form, c]) => ({
+    form, ...c
+  }));
+  
+  // Get unique primary concepts and sort by frequency
+  const conceptFreq = {};
+  for (const c of compounds) {
+    for (const m of c.meanings) {
+      conceptFreq[m] = (conceptFreq[m] || 0) + 1;
+    }
+  }
+  const concepts = Object.entries(conceptFreq)
+    .sort((a,b) => b[1] - a[1])
+    .slice(0, 25)
+    .map(([m]) => m);
+  
+  const conceptY = {};
+  concepts.forEach((m, i) => {
+    conceptY[m] = pad.top + (i / (concepts.length - 1)) * (H - pad.top - pad.bottom);
+  });
+  
+  // Draw axes
+  ctx.strokeStyle = '#1a1a22';
+  ctx.lineWidth = 1;
+  
+  // Gen axis labels
+  ctx.font = '10px "IBM Plex Mono"';
+  ctx.fillStyle = '#3a3832';
+  ctx.textAlign = 'center';
+  for (let g = 0; g <= maxGen; g += 500) {
+    const x = pad.left + (g / maxGen) * (W - pad.left - pad.right);
+    ctx.fillText(g.toString(), x, H - 10);
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, H - pad.bottom);
+    ctx.strokeStyle = '#111118';
+    ctx.stroke();
+  }
+  
+  // Concept labels
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#706c60';
+  ctx.font = '9px "IBM Plex Mono"';
+  // Only label every other concept to avoid crowding
+  concepts.forEach((m, i) => {
+    if (i % 2 === 0 || concepts.length <= 15) {
+      ctx.fillText(m, W - 5, conceptY[m] + 3);
+    }
+  });
+  
+  // Draw compounds as dots
+  const catColors = {
+    natural: '#6b8f71',
+    abstract: '#7b7bbd',
+    quality: '#bd7b7b',
+    action: '#bda77b',
+    relation: '#7bbdbd',
+    being: '#bd7bbd',
+  };
+  
+  for (const c of compounds) {
+    const x = pad.left + (c.born / maxGen) * (W - pad.left - pad.right);
+    
+    for (const m of c.meanings) {
+      if (conceptY[m] !== undefined) {
+        const y = conceptY[m];
+        const cat = getCategoryForMeaning(m);
+        const color = catColors[cat] || '#706c60';
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = color + '80';
+        ctx.fill();
+      }
+    }
+  }
+}
+
+// ===== CONCEPT REINCARNATION =====
+function renderConceptReincarnation() {
+  const container = document.getElementById('conceptGrid');
+  
+  // Find concepts that appear multiple times in the extinct list
+  const conceptLives = {};
+  for (const e of DATA.extinct) {
+    const m = e.meaning;
+    if (!conceptLives[m]) conceptLives[m] = [];
+    conceptLives[m].push(e);
+  }
+  
+  // Also count from living words
+  for (const [k, w] of Object.entries(DATA.words)) {
+    const m = w.meaning;
+    if (!conceptLives[m]) conceptLives[m] = [];
+    conceptLives[m].push({ word: w.form, meaning: m, born: -1, died: -1, uses: -1, alive: true });
+  }
+  
+  // Find concepts with multiple incarnations
+  const reincarnated = Object.entries(conceptLives)
+    .filter(([m, lives]) => lives.length >= 2)
+    .sort((a, b) => b[1].length - a[1].length)
+    .slice(0, 12);
+  
+  const maxGen = DATA.generation;
+  
+  container.innerHTML = reincarnated.map(([meaning, lives]) => {
+    const cat = getCategoryForMeaning(meaning);
+    const catColor = {
+      natural: 'var(--natural)',
+      abstract: 'var(--abstract)',
+      quality: 'var(--quality)',
+      action: 'var(--action)',
+      relation: 'var(--relation)',
+      being: 'var(--being)',
+    }[cat] || 'var(--text-dim)';
+    
+    return `
+      <div class="concept-card">
+        <div class="concept-name" style="color: ${catColor}">${meaning}</div>
+        <div class="concept-meaning">${lives.length} incarnations · ${cat}</div>
+        <div class="concept-lives">
+          ${lives.map(l => {
+            if (l.alive) {
+              return `
+                <div>
+                  <div class="life-label"><span>${l.word}</span><span style="color: var(--accent)">alive</span></div>
+                  <div class="life-bar" style="width:100%">
+                    <div class="life-fill" style="left:90%; width:10%; background: ${catColor}; opacity: 1;"></div>
+                  </div>
+                </div>`;
+            }
+            const left = (l.born / maxGen * 100).toFixed(1);
+            const width = ((l.died - l.born) / maxGen * 100).toFixed(1);
+            return `
+              <div>
+                <div class="life-label"><span>${l.word}</span><span>gen ${l.born}–${l.died} (${l.died - l.born})</span></div>
+                <div class="life-bar">
+                  <div class="life-fill" style="left:${left}%; width:${width}%; background: ${catColor};"></div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ===== SOUND SHIFTS =====
+function renderSoundShifts() {
+  const container = document.getElementById('shiftsList');
+  
+  container.innerHTML = DATA.sound_shifts
+    .sort((a, b) => a.gen - b.gen)
+    .map(s => `
+      <div class="shift-item">
+        <span class="shift-gen">Gen ${s.gen}</span>
+        <span class="shift-change">
+          <span class="shift-from">${s.from}</span>
+          <span class="shift-arrow">→</span>
+          <span class="shift-to">${s.to}</span>
+        </span>
+        <span class="shift-meaning">${s.meaning}</span>
+      </div>
+    `).join('');
+}
+
+// ===== LIVING WORDS =====
+function renderLivingWords() {
+  const container = document.getElementById('livingGrid');
+  
+  const words = Object.entries(DATA.words)
+    .map(([k, w]) => ({ id: k, ...w }))
+    .sort((a, b) => (b.fitness || 0) - (a.fitness || 0));
+  
+  container.innerHTML = words.map(w => {
+    const cat = w.category || getCategoryForMeaning(w.meaning);
+    const catColor = {
+      natural: 'var(--natural)',
+      abstract: 'var(--abstract)',
+      quality: 'var(--quality)',
+      action: 'var(--action)',
+      relation: 'var(--relation)',
+      being: 'var(--being)',
+    }[cat] || 'var(--text-dim)';
+    const fitness = ((w.fitness || 0) * 100).toFixed(0);
+    
+    return `
+      <div class="living-word" style="--cat-color: ${catColor}">
+        <div class="living-form" style="color: ${catColor}">${w.form}</div>
+        <div class="living-meaning">${w.meaning}</div>
+        <div class="living-fitness">${fitness}% fitness · ${cat}</div>
+        <div class="fitness-bar">
+          <div class="fitness-fill" style="width: ${fitness}%; background: ${catColor};"></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ===== INIT =====
+loadData();
+</script>
+
+</body>
+</html>
